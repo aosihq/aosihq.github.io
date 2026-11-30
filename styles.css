@@ -199,7 +199,17 @@ img{max-width:100%;display:block}
 .hero__coord{font-family:var(--mono);font-size:clamp(15px,2vw,19px);letter-spacing:.04em;color:var(--star);margin:0 0 8px}
 .hero__field-reading{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:.9;letter-spacing:-.05em;color:var(--ember);margin:0 0 8px}
 .hero__field-note{font-size:13px;line-height:1.5;color:#AEB6C0;margin:0}
+/* Three movements: wound -> turn -> stake. Pace the reading, kill the skim. */
+.hero__wound{max-width:15ch}
+.hero__stop{color:var(--ember)}
+.hero__wound-sub{margin:clamp(20px,3vw,32px) 0 0;max-width:52ch;color:#C7CDD5;font-size:clamp(17px,2vw,21px);line-height:1.5}
+.hero__turn{margin:clamp(34px,5vw,58px) 0 0;max-width:60ch;font-family:var(--display);font-weight:600;font-size:clamp(21px,2.8vw,32px);line-height:1.32;letter-spacing:-.02em;color:var(--star)}
+.hero__stake{margin:clamp(30px,4vw,48px) 0 0;padding:20px 0 0;border-top:1px solid var(--night-line);max-width:64ch}
+.hero__stake-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);margin:0 0 12px}
+.hero__stake-line{font-family:var(--display);font-weight:600;font-size:clamp(17px,2vw,23px);line-height:1.4;color:var(--star);margin:0}
+.hero__stake-mark{color:var(--ember);margin-right:8px}
 @media (max-width:680px){
+  .hero__turn{font-size:clamp(19px,5vw,24px)}
   .hero__field{grid-template-columns:1fr;gap:22px}
   .hero{min-height:auto}
 }

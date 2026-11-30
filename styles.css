@@ -93,7 +93,8 @@ img{max-width:100%;display:block}
 .rule-block{border-top:1px solid var(--line-strong);padding-top:20px}
 .rule-block p{font-size:15px;color:var(--muted);margin:0}
 /* Member cards */
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cards{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.cards .card:first-child{grid-row:span 2;background:var(--raised)}
 .card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);padding:30px 28px 26px;min-height:220px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line-strong);transition:background .25s}
 .card:hover{transform:translateY(-4px);border-color:var(--ember-deep);box-shadow:0 14px 40px rgba(26,23,18,.09)}
@@ -181,3 +182,24 @@ img{max-width:100%;display:block}
 /* Long status words in readings must wrap inside their card. */
 /* Long status words: whole-word fit, no mid-word split. */
 .reading__value--text{font-size:clamp(16px,1.6vw,20px);line-height:1.15;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal}
+
+/* CRAFT PASS 2026-11-30 - give the claim a place on Earth.
+   Real coordinates, real grain, horizon line. No fabricated photograph. */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+.hero > *{width:100%}
+.hero::before{
+  background-image:
+    radial-gradient(circle at 18% 22%,rgba(79,209,197,.10),transparent 34%),
+    radial-gradient(circle at 82% 12%,rgba(255,106,43,.09),transparent 30%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+.hero__field{margin-top:clamp(44px,7vw,84px);padding-top:22px;border-top:1px solid var(--night-line);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,52px);max-width:var(--wrap)}
+.hero__field-cell{min-width:0}
+.hero__field-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin:0 0 10px;line-height:1.5}
+.hero__coord{font-family:var(--mono);font-size:clamp(15px,2vw,19px);letter-spacing:.04em;color:var(--star);margin:0 0 8px}
+.hero__field-reading{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,68px);line-height:.9;letter-spacing:-.05em;color:var(--ember);margin:0 0 8px}
+.hero__field-note{font-size:13px;line-height:1.5;color:#AEB6C0;margin:0}
+@media (max-width:680px){
+  .hero__field{grid-template-columns:1fr;gap:22px}
+  .hero{min-height:auto}
+}
